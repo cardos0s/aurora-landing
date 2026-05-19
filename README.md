@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aurora — Landing Page
 
-## Getting Started
+Landing page do [Aurora](https://aurora.app), o ecossistema de acessibilidade visual e auditiva.
 
-First, run the development server:
+Aurora é um assistente inteligente, contínuo e bonito para pessoas cegas, com baixa visão, ou em perda progressiva de visão. E para quem cuida.
+
+- **Aurora Mobile** (.NET MAUI, Android/iOS): câmera + narração em tempo real, reconhecimento de pessoas, chamada de tutor.
+- **Aurora Desktop** (macOS/Windows): uma camada de IA sobre o sistema operacional. Não substitui VoiceOver, Narrador ou lupa, conversa com eles.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, Turbopack)
+- [React 19](https://react.dev)
+- [Tailwind CSS v4](https://tailwindcss.com) (configuração via `@theme` em CSS)
+- TypeScript
+- [Inter](https://rsms.me/inter/) via `next/font`
+
+## Rodando localmente
+
+Requer Node 20+.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Atalhos:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `?splash=hold` trava o splash screen visível (debug).
+- Limpe `sessionStorage` no DevTools pra ver o splash novamente.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Dev server com Turbopack |
+| `npm run build` | Build de produção |
+| `npm run start` | Sobe o build em modo produção |
+| `npm run lint` | ESLint |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estrutura
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/
+│   ├── layout.tsx        # Root layout (fonts, providers, splash)
+│   ├── page.tsx          # Compõe as seções da landing
+│   └── globals.css       # Design tokens (Tailwind v4 @theme) + animações
+└── components/
+    ├── Logo.tsx          # SVG do olho com blink animation
+    ├── SplashScreen.tsx  # Intro estilo Disney+ (uma vez por sessão)
+    ├── DemoModalProvider.tsx
+    ├── Nav.tsx
+    ├── EmailCapture.tsx
+    ├── Reveal.tsx        # Scroll-triggered fade-in
+    └── sections/         # Hero, Problem, Mobile, Desktop, Modes, Pricing, CTA, Footer
+```
 
-## Deploy on Vercel
+## Acessibilidade
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+A landing de um produto de acessibilidade precisa ser, ela mesma, acessível:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `lang="pt-BR"`, skip-link para conteúdo principal.
+- Foco visível (`:focus-visible`) em todos os controles interativos.
+- Modal de demo com `role="dialog"`, `aria-modal`, fechamento por Escape, focus management.
+- `prefers-reduced-motion` corta animações pesadas (splash, blob, scroll-reveal, marquee).
+- Contraste WCAG AA em todo texto.
+- Imagens decorativas com `aria-hidden`; SVGs informativos com `aria-label`.
+
+## Deploy
+
+Otimizado para Vercel. `npm run build` gera saída estática para todas as rotas.
+
+## Licença
+
+Apache 2.0. Veja [LICENSE](LICENSE).
